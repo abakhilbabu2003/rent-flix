@@ -1,0 +1,13 @@
+{% for i in pdata %}
+<table border="1" align="center" cellpadding="10">
+<tr>
+    <td colspan="2" align="center"><img src="{{ i.product_photo.url }}" width="150" height="150" alt=""><br></td>
+    </tr>
+    <tr>
+    <td>{{ i.product_name }}<br>
+        Rs.{{ i.product_price}} per day<br>
+             
+        <a href="{% url 'User:prequest' i.id %}">Rent now</a></td>     
+</tr>
+</table>   
+{% endfor %}

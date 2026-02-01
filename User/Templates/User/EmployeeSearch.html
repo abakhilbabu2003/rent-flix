@@ -1,0 +1,55 @@
+{% extends 'User/Header.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmployeeSearch</title>
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <table border="1" align="center"  cellpadding="10">
+            <tr>
+                
+                <td>
+                    <select name="select_service" id="select_service">  
+                        <option value="">select</option>
+                        {% for i in sdata %}
+                        <option value="{{ i.id }}">{{ i.service_name }}</option>
+                        {% endfor %}
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td align="center" colspan="2">
+                    <input type="submit" value="Search">
+                </td>
+            </tr>
+        </table>
+        <br><br><br>
+        <table border="1" align="center" cellpadding="10">
+            <tr>
+                <td>#</td>
+                <td>Employee name</td>
+                <td>Service</td>
+                <td>Rate</td>
+                <td>Action</td>
+                
+            </tr>
+            {% for i in data %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.employee.employee_name }}</td>
+                <td>{{ i.service.service_name }}</td>
+                <td>{{ i.eservice_rate}}</td>
+              <td>  <a href="{% url 'User:Request' i.id %}">Request</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</body>
+</html>
+{% endblock content %}

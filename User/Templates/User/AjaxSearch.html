@@ -1,0 +1,15 @@
+<table align="center" cellpadding="10">
+    <tr>
+        <td>#</td>
+        <td> Name</td>
+        {% for i in rdata %}
+    <tr>
+        <td>{{forloop.counter}}</td>
+
+        <td>{{i.seller_name}}</td>
+        <td><a href="{%url 'User:ViewProduct' i.id %}">view more</a></td>
+    </td>
+
+    </tr>
+    {% endfor %}
+</table>
